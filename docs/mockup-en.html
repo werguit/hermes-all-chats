@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All chats</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1737px; height: 1101px; overflow: hidden;
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    background: #fcfcfc; color: #17171a;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { display: flex; width: 1737px; height: 1101px; }
+  .rail {
+    width: 187px; flex: 0 0 187px; background: #f2f2f2; border-right: 1px solid #e8e8ea;
+    padding: 12px 10px 14px; display: flex; flex-direction: column; gap: 2px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 8px 8px; }
+  .logo {
+    width: 22px; height: 22px; border-radius: 6px; flex: 0 0 22px;
+    background: linear-gradient(135deg, #6e7bf2, #a371f7);
+    color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .brand-name { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand-search { margin-left: auto; color: #8a8a90; display: flex; }
+  .item {
+    display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 9px;
+    border-radius: 7px; color: #3a3a3f; font-size: 12.5px; text-decoration: none;
+  }
+  .item.active { background: #e6e6e9; color: #17171a; font-weight: 550; }
+  .ic-wrap { width: 16px; height: 16px; display: flex; color: #6b6b70; }
+  .item.active .ic-wrap { color: #17171a; }
+  .ic { width: 16px; height: 16px; }
+  .rail-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
+  .page { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #fcfcfc; }
+  .head { padding: 18px 22px 12px; border-bottom: 1px solid #ececee; background: #f7f7f7; }
+  .headline { display: flex; align-items: baseline; gap: 10px; }
+  .title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { font-size: 11.5px; color: #8a8a90; }
+  .tools { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .search {
+    flex: 1; height: 34px; border: 1px solid #d9d9dc; border-radius: 10px; background: #fbfbfb;
+    display: flex; align-items: center; gap: 8px; padding: 0 11px; color: #8a8a90; font-size: 12.5px;
+  }
+  .refresh {
+    width: 30px; height: 30px; border: 0; background: transparent; color: #6b6b70;
+    display: flex; align-items: center; justify-content: center; border-radius: 7px;
+  }
+  .list { flex: 1; overflow: hidden; padding: 6px 12px 28px; }
+  .day {
+    padding: 10px 10px 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; color: #8a8a90;
+  }
+  .row {
+    display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: start; gap: 10px;
+    width: 100%; border: 0; background: transparent; color: inherit; text-align: left;
+    padding: 10px 10px; border-radius: 8px; font: inherit;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; }
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rowtitle { font-size: 13.5px; font-weight: 550; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11.5px; line-height: 1.4; color: #8a8a90; }
+  .chip {
+    display: inline-flex; align-items: center; flex-shrink: 0; padding: 0 6px;
+    border: 1px solid #dcdcde; border-radius: 999px; font-size: 10px; line-height: 16px; color: #5c5c62;
+  }
+  .count { flex-shrink: 0; }
+  .preview { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+  .time { font-size: 11.5px; color: #9a9aa0; white-space: nowrap; margin-top: 1px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="logo">H</div><span class="brand-name">Hermes Agent</span>
+      <span class="brand-search"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg></span>
+    </div>
+    <a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h10a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 13 12.5H7l-3 2.5v-2.5H3A1.5 1.5 0 0 1 1.5 11V6A1.5 1.5 0 0 1 3 4.5Z"/></svg></span><span>Chats</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="10" height="7" rx="2"/><path d="M8 2.5v2.5M5.5 15l1-3M10.5 15l-1-3"/></svg></span><span>Agents</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v4M10 2v4M4 6h8v2a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6ZM8 12v2"/></svg></span><span>Connections</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="8.5" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="8.5" width="5" height="5" rx="1"/><rect x="8.5" y="8.5" width="5" height="5" rx="1"/></svg></span><span>Hermes Market</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h4l1.5 2h5.5v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-8Z"/></svg></span><span>Library</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.3"/></svg></span><span>Routines</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5h3l1 2h3l1-2h3"/><path d="M3.5 3.5h9l1 6v3a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-3l1-6Z"/></svg></span><span>Inbox</span></a><a class="item active"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.7"/><path d="M2.5 2.8v2.7h2.7"/><path d="M8 5.2v3l2 1.2"/></svg></span><span>All chats</span></a>
+    <div class="rail-foot"><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5h8l-1-1.6V7a3 3 0 0 0-6 0v2.9l-1 1.6Z"/><path d="M6.5 13.5a1.5 1.5 0 0 0 3 0"/></svg></span><span>Notifications</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 2.5v1.6M8 11.9v1.6M2.5 8h1.6M11.9 8h1.6M4.1 4.1l1.1 1.1M10.8 10.8l1.1 1.1M11.9 4.1l-1.1 1.1M5.2 10.8l-1.1 1.1"/></svg></span><span>Settings</span></a></div>
+  </aside>
+  <main class="page">
+    <header class="head">
+      <div class="headline"><h1 class="title">All chats</h1><span class="sub">187 chats · 8 agents</span></div>
+      <div class="tools">
+        <div class="search"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg><span>Search: title, text, agent…</span></div>
+        <button class="refresh"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 8a4.5 4.5 0 1 1-1.3-3.2"/><path d="M12.8 2.9v2.6h-2.6"/></svg></button>
+      </div>
+    </header>
+    <div class="list"><div class="day">Today</div><button class="row"><span class="dot" style="background:#4c8dff"></span><span class="main"><span class="rowtitle">Plan a weekend in Lisbon</span><span class="meta"><span class="chip">Atlas</span><span class="count">24 messages</span><span class="preview">three days, food markets, a day trip to Sintra…</span></span></span><span class="time">12 min ago</span></button><button class="row"><span class="dot" style="background:#f0883e"></span><span class="main"><span class="rowtitle">Fix the login redirect loop</span><span class="meta"><span class="chip">Forge</span><span class="count">18 messages</span><span class="preview">the callback drops the state param on Safari…</span></span></span><span class="time">41 min ago</span></button><button class="row"><span class="dot" style="background:#a371f7"></span><span class="main"><span class="rowtitle">Draft the Q1 summary</span><span class="meta"><span class="chip">Quill</span><span class="count">37 messages</span><span class="preview">pull the numbers from the dashboard and…</span></span></span><span class="time">1 h ago</span></button><button class="row"><span class="dot" style="background:#39c5cf"></span><span class="main"><span class="rowtitle">Compare cloud GPU prices</span><span class="meta"><span class="chip">Sage</span><span class="count">12 messages</span><span class="preview">A100 vs H100 for a small fine-tune…</span></span></span><span class="time">2 h ago</span></button><button class="row"><span class="dot" style="background:#3fb950"></span><span class="main"><span class="rowtitle">Sourdough starter schedule</span><span class="meta"><span class="chip">Nova</span><span class="count">9 messages</span><span class="preview">feed every 12 hours, keep it at 24 °C…</span></span></span><span class="time">3 h ago</span></button><button class="row"><span class="dot" style="background:#f0883e"></span><span class="main"><span class="rowtitle">Refactor the settings page</span><span class="meta"><span class="chip">Forge</span><span class="count">28 messages</span><span class="preview">split the form into sections and…</span></span></span><span class="time">4 h ago</span></button><button class="row"><span class="dot" style="background:#6e7bf2"></span><span class="main"><span class="rowtitle">Summarize the design review</span><span class="meta"><span class="chip">Pixel</span><span class="count">15 messages</span><span class="preview">five open questions, two blockers…</span></span></span><span class="time">5 h ago</span></button><button class="row"><span class="dot" style="background:#f0883e"></span><span class="main"><span class="rowtitle">Debug the nightly CI</span><span class="meta"><span class="chip">Forge</span><span class="count">21 messages</span><span class="preview">the cache step fails on Windows runners…</span></span></span><span class="time">6 h ago</span></button><div class="day">Yesterday</div><button class="row"><span class="dot" style="background:#a371f7"></span><span class="main"><span class="rowtitle">Landing page copy ideas</span><span class="meta"><span class="chip">Quill</span><span class="count">16 messages</span><span class="preview">three headline options, one CTA…</span></span></span><span class="time">23 h ago</span></button><button class="row"><span class="dot" style="background:#4c8dff"></span><span class="main"><span class="rowtitle">Trip budget spreadsheet</span><span class="meta"><span class="chip">Atlas</span><span class="count">11 messages</span><span class="preview">flights, hotel, food; keep it under…</span></span></span><span class="time">26 h ago</span></button><button class="row"><span class="dot" style="background:#39c5cf"></span><span class="main"><span class="rowtitle">Explain vector indexes</span><span class="meta"><span class="chip">Sage</span><span class="count">8 messages</span><span class="preview">HNSW vs IVF, when to use each…</span></span></span><span class="time">28 h ago</span></button><div class="day">December 11</div><button class="row"><span class="dot" style="background:#a371f7"></span><span class="main"><span class="rowtitle">Onboarding email sequence</span><span class="meta"><span class="chip">Quill</span><span class="count">19 messages</span><span class="preview">five emails, each with one job…</span></span></span><span class="time">Dec 11, 19:58</span></button><button class="row"><span class="dot" style="background:#ec6cb9"></span><span class="main"><span class="rowtitle">Back up the photo library</span><span class="meta"><span class="chip">Echo</span><span class="count">14 messages</span><span class="preview">rsync to the NAS, verify checksums…</span></span></span><span class="time">Dec 11, 17:20</span></button><div class="day">December 9</div><button class="row"><span class="dot" style="background:#b0b0b5"></span><span class="main"><span class="rowtitle">Read the contract draft</span><span class="meta"><span class="chip">Hermes</span><span class="count">31 messages</span><span class="preview">flag the renewal clause and the…</span></span></span><span class="time">Dec 9, 18:50</span></button></div>
+  </main>
+</div>
+</body>
+</html>

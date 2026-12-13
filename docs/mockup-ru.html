@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Все чаты</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1737px; height: 1101px; overflow: hidden;
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    background: #fcfcfc; color: #17171a;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { display: flex; width: 1737px; height: 1101px; }
+  .rail {
+    width: 187px; flex: 0 0 187px; background: #f2f2f2; border-right: 1px solid #e8e8ea;
+    padding: 12px 10px 14px; display: flex; flex-direction: column; gap: 2px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 8px 8px; }
+  .logo {
+    width: 22px; height: 22px; border-radius: 6px; flex: 0 0 22px;
+    background: linear-gradient(135deg, #6e7bf2, #a371f7);
+    color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .brand-name { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand-search { margin-left: auto; color: #8a8a90; display: flex; }
+  .item {
+    display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 9px;
+    border-radius: 7px; color: #3a3a3f; font-size: 12.5px; text-decoration: none;
+  }
+  .item.active { background: #e6e6e9; color: #17171a; font-weight: 550; }
+  .ic-wrap { width: 16px; height: 16px; display: flex; color: #6b6b70; }
+  .item.active .ic-wrap { color: #17171a; }
+  .ic { width: 16px; height: 16px; }
+  .rail-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
+  .page { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #fcfcfc; }
+  .head { padding: 18px 22px 12px; border-bottom: 1px solid #ececee; background: #f7f7f7; }
+  .headline { display: flex; align-items: baseline; gap: 10px; }
+  .title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { font-size: 11.5px; color: #8a8a90; }
+  .tools { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .search {
+    flex: 1; height: 34px; border: 1px solid #d9d9dc; border-radius: 10px; background: #fbfbfb;
+    display: flex; align-items: center; gap: 8px; padding: 0 11px; color: #8a8a90; font-size: 12.5px;
+  }
+  .refresh {
+    width: 30px; height: 30px; border: 0; background: transparent; color: #6b6b70;
+    display: flex; align-items: center; justify-content: center; border-radius: 7px;
+  }
+  .list { flex: 1; overflow: hidden; padding: 6px 12px 28px; }
+  .day {
+    padding: 10px 10px 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; color: #8a8a90;
+  }
+  .row {
+    display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: start; gap: 10px;
+    width: 100%; border: 0; background: transparent; color: inherit; text-align: left;
+    padding: 10px 10px; border-radius: 8px; font: inherit;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; }
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rowtitle { font-size: 13.5px; font-weight: 550; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11.5px; line-height: 1.4; color: #8a8a90; }
+  .chip {
+    display: inline-flex; align-items: center; flex-shrink: 0; padding: 0 6px;
+    border: 1px solid #dcdcde; border-radius: 999px; font-size: 10px; line-height: 16px; color: #5c5c62;
+  }
+  .count { flex-shrink: 0; }
+  .preview { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+  .time { font-size: 11.5px; color: #9a9aa0; white-space: nowrap; margin-top: 1px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="logo">H</div><span class="brand-name">Hermes Agent</span>
+      <span class="brand-search"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg></span>
+    </div>
+    <a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h10a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 13 12.5H7l-3 2.5v-2.5H3A1.5 1.5 0 0 1 1.5 11V6A1.5 1.5 0 0 1 3 4.5Z"/></svg></span><span>Чаты</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="10" height="7" rx="2"/><path d="M8 2.5v2.5M5.5 15l1-3M10.5 15l-1-3"/></svg></span><span>Агенты</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v4M10 2v4M4 6h8v2a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6ZM8 12v2"/></svg></span><span>Подключения</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="8.5" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="8.5" width="5" height="5" rx="1"/><rect x="8.5" y="8.5" width="5" height="5" rx="1"/></svg></span><span>Hermes Market</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h4l1.5 2h5.5v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-8Z"/></svg></span><span>Библиотека</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.3"/></svg></span><span>Регулярные задачи</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5h3l1 2h3l1-2h3"/><path d="M3.5 3.5h9l1 6v3a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-3l1-6Z"/></svg></span><span>Входящие</span></a><a class="item active"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.7"/><path d="M2.5 2.8v2.7h2.7"/><path d="M8 5.2v3l2 1.2"/></svg></span><span>Все чаты</span></a>
+    <div class="rail-foot"><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5h8l-1-1.6V7a3 3 0 0 0-6 0v2.9l-1 1.6Z"/><path d="M6.5 13.5a1.5 1.5 0 0 0 3 0"/></svg></span><span>Уведомления</span></a><a class="item"><span class="ic-wrap"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 2.5v1.6M8 11.9v1.6M2.5 8h1.6M11.9 8h1.6M4.1 4.1l1.1 1.1M10.8 10.8l1.1 1.1M11.9 4.1l-1.1 1.1M5.2 10.8l-1.1 1.1"/></svg></span><span>Настройки</span></a></div>
+  </aside>
+  <main class="page">
+    <header class="head">
+      <div class="headline"><h1 class="title">Все чаты</h1><span class="sub">187 чатов · 8 агентов</span></div>
+      <div class="tools">
+        <div class="search"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg><span>Поиск: название, текст, агент…</span></div>
+        <button class="refresh"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 8a4.5 4.5 0 1 1-1.3-3.2"/><path d="M12.8 2.9v2.6h-2.6"/></svg></button>
+      </div>
+    </header>
+    <div class="list"><div class="day">Сегодня</div><button class="row"><span class="dot" style="background:#4c8dff"></span><span class="main"><span class="rowtitle">Спланировать выходные в Лиссабоне</span><span class="meta"><span class="chip">Atlas</span><span class="count">24 сообщений</span><span class="preview">три дня, рынки, поездка в Синтру…</span></span></span><span class="time">12 мин назад</span></button><button class="row"><span class="dot" style="background:#f0883e"></span><span class="main"><span class="rowtitle">Починить цикл редиректа при входе</span><span class="meta"><span class="chip">Forge</span><span class="count">18 сообщений</span><span class="preview">колбэк теряет state в Safari…</span></span></span><span class="time">41 мин назад</span></button><button class="row"><span class="dot" style="background:#a371f7"></span><span class="main"><span class="rowtitle">Собрать сводку за квартал</span><span class="meta"><span class="chip">Quill</span><span class="count">37 сообщений</span><span class="preview">вытащить цифры из дашборда и…</span></span></span><span class="time">1 ч назад</span></button><button class="row"><span class="dot" style="background:#39c5cf"></span><span class="main"><span class="rowtitle">Сравнить цены на облачные GPU</span><span class="meta"><span class="chip">Sage</span><span class="count">12 сообщений</span><span class="preview">A100 против H100 для небольшого файнтюна…</span></span></span><span class="time">2 ч назад</span></button><button class="row"><span class="dot" style="background:#3fb950"></span><span class="main"><span class="rowtitle">График закваски для хлеба</span><span class="meta"><span class="chip">Nova</span><span class="count">9 сообщений</span><span class="preview">кормить каждые 12 часов, держать при 24 °C…</span></span></span><span class="time">3 ч назад</span></button><button class="row"><span class="dot" style="background:#f0883e"></span><span class="main"><span class="rowtitle">Отрефакторить страницу настроек</span><span class="meta"><span class="chip">Forge</span><span class="count">28 сообщений</span><span class="preview">разбить форму на секции и…</span></span></span><span class="time">4 ч назад</span></button><button class="row"><span class="dot" style="background:#6e7bf2"></span><span class="main"><span class="rowtitle">Резюме дизайн-ревью</span><span class="meta"><span class="chip">Pixel</span><span class="count">15 сообщений</span><span class="preview">пять открытых вопросов, два блокера…</span></span></span><span class="time">5 ч назад</span></button><button class="row"><span class="dot" style="background:#f0883e"></span><span class="main"><span class="rowtitle">Отладить ночной CI</span><span class="meta"><span class="chip">Forge</span><span class="count">21 сообщений</span><span class="preview">шаг кэша падает на Windows-раннерах…</span></span></span><span class="time">6 ч назад</span></button><div class="day">Вчера</div><button class="row"><span class="dot" style="background:#a371f7"></span><span class="main"><span class="rowtitle">Идеи для текста лендинга</span><span class="meta"><span class="chip">Quill</span><span class="count">16 сообщений</span><span class="preview">три варианта заголовка, один CTA…</span></span></span><span class="time">23 ч назад</span></button><button class="row"><span class="dot" style="background:#4c8dff"></span><span class="main"><span class="rowtitle">Таблица бюджета поездки</span><span class="meta"><span class="chip">Atlas</span><span class="count">11 сообщений</span><span class="preview">билеты, отель, еда; уложиться в…</span></span></span><span class="time">26 ч назад</span></button><button class="row"><span class="dot" style="background:#39c5cf"></span><span class="main"><span class="rowtitle">Объяснить векторные индексы</span><span class="meta"><span class="chip">Sage</span><span class="count">8 сообщений</span><span class="preview">HNSW против IVF, когда что…</span></span></span><span class="time">28 ч назад</span></button><div class="day">11 декабря</div><button class="row"><span class="dot" style="background:#a371f7"></span><span class="main"><span class="rowtitle">Серия писем онбординга</span><span class="meta"><span class="chip">Quill</span><span class="count">19 сообщений</span><span class="preview">пять писем, у каждого одна задача…</span></span></span><span class="time">11 дек, 19:58</span></button><button class="row"><span class="dot" style="background:#ec6cb9"></span><span class="main"><span class="rowtitle">Бэкап фотобиблиотеки</span><span class="meta"><span class="chip">Echo</span><span class="count">14 сообщений</span><span class="preview">rsync на NAS, проверить контрольные суммы…</span></span></span><span class="time">11 дек, 17:20</span></button><div class="day">9 декабря</div><button class="row"><span class="dot" style="background:#b0b0b5"></span><span class="main"><span class="rowtitle">Прочитать черновик договора</span><span class="meta"><span class="chip">Hermes</span><span class="count">31 сообщений</span><span class="preview">отметить пункт о продлении и…</span></span></span><span class="time">9 дек, 18:50</span></button></div>
+  </main>
+</div>
+</body>
+</html>

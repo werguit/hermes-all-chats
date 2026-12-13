@@ -15,6 +15,12 @@ one list, ordered by the time it was last active.
 
 The UI ships in English and Russian; the app's language picks the bundle. Russian README: [README.ru.md](README.ru.md).
 
+## Screenshots
+
+`docs/screenshot.png` (English) and `docs/screenshot-ru.png` (Russian) are
+rendered from the HTML mockups in the same folder with sample data — no real
+chats or projects.
+
 ## Data access and privacy
 
 The plugin reads **persisted session summaries** from every profile on this
