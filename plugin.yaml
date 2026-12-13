@@ -1,0 +1,13 @@
+name: all-chats
+version: 1.0.0
+manifest_version: 2
+api_version: 1
+description: >-
+  Flat, cross-agent chat list for the Hermes Desktop redesign: every chat from
+  every profile in one list ordered by last activity, with search, day dividers
+  and one-click open on the owning agent.
+author: werguit
+license: MIT
+homepage: https://github.com/werguit/hermes-all-chats
+tags: [desktop, sessions, chats, sidebar, search]
+requires_hermes: ">=1.0.0"
