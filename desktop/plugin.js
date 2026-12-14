@@ -570,31 +570,37 @@ export default {
 
     ctx.i18n.register(LOCALES)
 
-    const t = ctx.i18n.t
+    ctx.register({
+      id: 'page',
+      area: ROUTES_AREA,
+      data: { path: ROUTE },
+      render: () => jsx(AllChatsPage, {})
+    })
 
-    ctx.registerMany([
-      {
-        id: 'page',
-        area: ROUTES_AREA,
-        data: { path: ROUTE },
-        render: () => jsx(AllChatsPage, {})
-      },
-      {
-        id: 'nav',
-        area: SIDEBAR_NAV_AREA,
-        order: 30,
-        data: { codicon: 'history', label: t('nav'), path: ROUTE }
-      },
-      {
-        id: 'open',
-        area: PALETTE_AREA,
-        data: {
-          id: 'all-chats.open',
-          keywords: ['chats', 'sessions', 'all chats', 'flat', 'чаты', 'все чаты'],
-          label: t('palette'),
-          run: () => host.navigate(ROUTE)
+    // Nav and palette labels are static data, so they come from the
+    // module-level translator. The plugin loads before the app's i18n provider
+    // hydrates the locale, so rebuild them whenever the locale changes.
+    const labels = () =>
+      ctx.registerMany([
+        {
+          id: 'nav',
+          area: SIDEBAR_NAV_AREA,
+          order: 30,
+          data: { codicon: 'history', label: ctx.i18n.t('nav'), path: ROUTE }
+        },
+        {
+          id: 'open',
+          area: PALETTE_AREA,
+          data: {
+            id: 'all-chats.open',
+            keywords: ['chats', 'sessions', 'all chats', 'flat', 'чаты', 'все чаты'],
+            label: ctx.i18n.t('palette'),
+            run: () => host.navigate(ROUTE)
+          }
         }
-      }
-    ])
+      ])
+
+    labels()
+    ctx.i18n.onLocaleChange?.(labels)
   }
 }
